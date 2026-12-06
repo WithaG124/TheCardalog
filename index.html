@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cardalog: identify, catalog and price your trading cards</title>
+<meta name="description" content="A free desktop app for Mac and Windows that keeps your sports and trading cards in a library on your own computer, with sold prices by grade and grading advice.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- No analytics, trackers, cookies or outside fonts/scripts: this page loads nothing from other sites. -->
+<style>
+  :root { --ink:#1b1f24; --muted:#5d6670; --line:#e3e6ea; --bg:#f6f7f9; --accent:#2457d6; --accent2:#1b3fa6; --ok:#137333; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; }
+  a { color:var(--accent); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header.top { border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; align-items:center; gap:12px; height:64px; }
+  header.top img { width:34px; height:34px; }
+  header.top b { font-size:18px; }
+  header.top nav { margin-left:auto; display:flex; gap:22px; font-size:15px; }
+  header.top nav a { color:var(--muted); text-decoration:none; }
+  header.top nav a:hover { color:var(--ink); }
+  .hero { background:linear-gradient(180deg, #eef3ff 0%, #fff 100%); padding:64px 0 48px; }
+  .hero .wrap { display:flex; gap:48px; align-items:center; flex-wrap:wrap; }
+  .hero .text { flex:1 1 440px; }
+  .hero h1 { font-size:44px; line-height:1.1; margin:0 0 16px; letter-spacing:-0.5px; }
+  .hero p.lead { font-size:19px; color:var(--muted); margin:0 0 28px; max-width:560px; }
+  .hero .art { flex:0 0 240px; text-align:center; }
+  .hero .art img { width:220px; height:220px; filter:drop-shadow(0 18px 30px rgba(36,87,214,.25)); }
+  .dl { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:13px 22px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; font-size:16px; border:1px solid var(--accent); }
+  .btn:hover { background:var(--accent2); border-color:var(--accent2); }
+  .btn.alt { background:#fff; color:var(--accent); }
+  .btn.alt:hover { background:#eef3ff; }
+  .btn small { font-weight:400; opacity:.85; font-size:13px; }
+  .fine { font-size:13.5px; color:var(--muted); margin-top:12px; }
+  section { padding:56px 0; }
+  section.alt { background:var(--bg); }
+  h2 { font-size:28px; margin:0 0 8px; letter-spacing:-0.3px; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:20px; background:#e5f6ea; color:var(--ok); margin-left:6px; vertical-align:2px; }
+  .tag.paid { background:#eef3ff; color:var(--accent); }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; }
+  .steps ol { margin:8px 0 0; padding-left:20px; }
+  .steps li { margin:6px 0; }
+  .steps .card p.note { margin-top:10px; font-size:14px; }
+  kbd { font:13px ui-monospace, Menlo, monospace; background:var(--bg); border:1px solid var(--line); border-radius:5px; padding:1px 6px; }
+  .why { background:#fff8e1; border:1px solid #f1d98a; border-radius:12px; padding:16px 20px; margin-top:18px; font-size:15px; }
+  details { border-bottom:1px solid var(--line); padding:14px 0; }
+  details summary { cursor:pointer; font-weight:600; }
+  details p, details ul { color:var(--muted); margin:10px 0 0; }
+  footer { border-top:1px solid var(--line); padding:28px 0 40px; font-size:13.5px; color:var(--muted); }
+  footer ul { padding-left:18px; margin:8px 0 0; }
+  footer li { margin:4px 0; }
+  @media (max-width:640px) { .hero h1 { font-size:34px; } header.top nav { display:none; } .hero .art { display:none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon-256.png" alt=""><b>The Cardalog</b>
+  <nav><a href="#features">Features</a><a href="#install">Installing</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="text">
+    <h1>Your card collection, identified, catalogued and priced.</h1>
+    <p class="lead">Photograph a card's front and back. The Cardalog works out what it is, keeps it in a library on your own computer, and shows recent sold prices for Raw, PSA 8, 9 and 10, with advice on whether grading is worth it.</p>
+    <div class="dl" id="dl">
+      <a class="btn" id="dl-win" href="https://github.com/WithaG124/TheCardalog/releases/latest/download/The-Cardalog-Setup.exe">Download for Windows <small>10 or 11</small></a>
+      <a class="btn" id="dl-mac" href="https://github.com/WithaG124/TheCardalog/releases/latest/download/The-Cardalog-Mac-arm64.dmg">Download for Mac <small>Apple silicon (M1 and newer)</small></a>
+      <a class="btn alt" id="dl-intel" href="https://github.com/WithaG124/TheCardalog/releases/latest/download/The-Cardalog-Mac-x86_64.dmg">Mac with Intel</a>
+    </div>
+    <p class="fine">Free. A normal installer, no zip files and no command windows. It updates itself when a new version is out.<br>
+      Not sure which Mac you have? Apple menu &rsaquo; <b>About This Mac</b>: "Chip: Apple M…" is Apple silicon; "Processor: Intel…" is Intel.
+      &nbsp;·&nbsp; First time opening it? See <a href="#install">Installing</a>.</p>
+  </div>
+  <div class="art"><img src="icon-256.png" alt="The Cardalog app icon"></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>What it does</h2>
+  <p class="sub">Everything free works without any account or key. The AI features use your own Anthropic API key, so you pay Anthropic directly for what you use, usually a few cents a card.</p>
+  <div class="grid">
+    <div class="card"><h3>Add cards your way <span class="tag">Free</span></h3><p>Type the details next to the photos with click-to-fill help, or upload a whole stack at once and fill them in later.</p></div>
+    <div class="card"><h3>Identify cards with AI <span class="tag paid">Your API key</span></h3><p>Claude reads the photos and fills in the year, set, player, number and parallel. Anything it isn't sure of waits for your review.</p></div>
+    <div class="card"><h3>Sold prices by grade</h3><p>The last 10, 5 and 3 sales for Raw, PSA 8, 9 and 10, with averages, medians, dates and a trend. Paste sales from eBay or 130point, or connect a sales API.</p></div>
+    <div class="card"><h3>Should you grade it?</h3><p>Compares the raw value with graded prices, after grading cost and selling fees, so you can see if sending it in pays off.</p></div>
+    <div class="card"><h3>Where to check sales</h3><p>For every card: the best place to look (SportsCardsPro, PriceCharting, eBay sold, 130point, PSA, TCDB), with the search already filled in.</p></div>
+    <div class="card"><h3>Your library</h3><p>Search, filter and sort your cards, see what the collection is worth, and export it all to a spreadsheet (CSV).</p></div>
+    <div class="card"><h3>Free TCG market prices <span class="tag">Free</span></h3><p>Pokémon, Magic and Yu-Gi-Oh! cards get a free market price from public price lists, no key needed.</p></div>
+    <div class="card"><h3>Bring your own APIs</h3><p>Add CardSight, eBay or almost any card API for identifying, filling in details or pricing, without writing code, with monthly call limits you set.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="install"><div class="wrap">
+  <h2>Installing</h2>
+  <p class="sub">About a minute. Your cards and settings are kept in your own user folder, so updating or reinstalling never touches them.</p>
+  <div class="steps">
+    <div class="card"><h3>Windows 10 or 11</h3>
+      <ol>
+        <li>Open <b>The-Cardalog-Setup.exe</b> from your Downloads.</li>
+        <li>If a blue <b>"Windows protected your PC"</b> box appears, click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Click <b>Install</b>. No administrator password is needed.</li>
+        <li>The Cardalog opens. Next time, open it from the Start menu.</li>
+      </ol>
+    </div>
+    <div class="card"><h3>Mac (macOS 11 or newer)</h3>
+      <ol>
+        <li>Open <b>The-Cardalog-Mac….dmg</b> from your Downloads.</li>
+        <li>Drag <b>The Cardalog</b> onto the <b>Applications</b> folder in that window.</li>
+        <li>Open it from Applications. The first time, macOS says it can't verify the app: click <b>Done</b> (or <b>Cancel</b>).</li>
+        <li>Open <b>System Settings</b> &rsaquo; <b>Privacy &amp; Security</b>, scroll down to "The Cardalog was blocked…" and click <b>Open Anyway</b>, then <b>Open Anyway</b> again.</li>
+      </ol>
+      <p class="note">You only do this once. After that, and after updates, it opens normally.</p>
+    </div>
+  </div>
+  <div class="why"><b>Why the warning?</b> Windows and macOS show it for any app whose maker hasn't paid Apple and Microsoft for a code-signing certificate yet. It doesn't mean anything was found wrong with the app. Updates the app installs itself don't show it again.</div>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+  <h2>Your data stays yours</h2>
+  <p class="sub">The Cardalog wasn't made to collect anything about you.</p>
+  <div class="grid">
+    <div class="card"><h3>No accounts, no tracking</h3><p>No sign-up, analytics, ads or telemetry, in the app or on this site. Nothing about you, your cards or how you use it is sent to the people who make it.</p></div>
+    <div class="card"><h3>On your computer</h3><p>Your library, photos, settings and keys are saved in your own user folder. The app only answers on your own computer.</p></div>
+    <div class="card"><h3>Only what a feature needs</h3><p>Photos go to Anthropic only when you use AI identification, and card details only to the APIs you turn on. Photo location data is removed first.</p></div>
+    <div class="card"><h3>Made with Claude, checked by a person</h3><p>The app was written with help from Claude, Anthropic's AI, and reviewed and tested by a human. Check results that matter to you, and keep backups.</p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is it free?</summary><p>Yes. The app is free, and manual entry, pasted sales, free TCG prices, grading advice and your library cost nothing. AI identification and AI price lookups use your own Anthropic API key, and Anthropic bills you directly, usually a few cents a card. The app shows the cost before you use them, and the Pricing tab inside it breaks it down.</p></details>
+  <details><summary>How do updates work?</summary><p>When a new version is out, a blue bar at the top of the app says so. Click <b>Update now</b>: the app checks the update is genuine (it's cryptographically signed), keeps a backup of your current version, installs the new one and reopens. Nothing installs without your click, and checking for updates sends nothing about you.</p></details>
+  <details><summary>I used an earlier version from a zip file. Do I lose my cards?</summary><p>No. Install the app and open it: it uses the same library on your computer, so your cards, photos and keys are already there. If the old version is still running, the app closes it politely first. You can then delete the old folder.</p></details>
+  <details><summary>Does it work on my phone?</summary><p>Not yet. It's a desktop app for Mac and Windows. You can take card photos on your phone and add them on your computer; iPhone (HEIC) photos are supported.</p></details>
+  <details><summary>How do I uninstall it?</summary><p>Windows: Settings &rsaquo; Apps &rsaquo; The Cardalog &rsaquo; Uninstall. Mac: drag The Cardalog from Applications to the Bin. Your library stays in your user folder (Mac: ~/Library/Application Support/Card Comps; Windows: %APPDATA%\Card Comps) until you delete it yourself.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <b>The Cardalog</b>
+  <ul>
+    <li>No data collection: no accounts, analytics, tracking or cookies, in the app or on this site. This site is hosted on GitHub Pages and the downloads on GitHub Releases, which keep their own server logs.</li>
+    <li>Each user's costs are their own: AI features run on your own API keys, billed to you by the provider. Prices and results can be wrong; check before you buy, sell or grade.</li>
+    <li>Made with Claude (Anthropic's AI) and checked by a human. Provided as is, without warranty.</li>
+    <li>Not affiliated with or endorsed by Anthropic, PSA, eBay, CardSight, TCDB, TCGplayer, PriceCharting, SportsCardsPro, 130point or any card maker. Their names belong to their owners.</li>
+  </ul>
+</div></footer>
+
+<script>
+  // Put the right download first. Nothing is sent anywhere.
+  (function () {
+    var ua = navigator.userAgent || '', mac = /Macintosh|Mac OS X/.test(ua), win = /Windows/.test(ua);
+    var dl = document.getElementById('dl'), w = document.getElementById('dl-win');
+    if (mac) { dl.appendChild(w); w.classList.add('alt'); }
+    if (win) { document.getElementById('dl-mac').classList.add('alt'); }
+  })();
+</script>
+</body>
+</html>
