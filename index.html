@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Cardalog: identify, catalog and price your trading cards</title>
 <meta name="description" content="A free desktop app for Mac and Windows that keeps your sports and trading cards in a library on your own computer, with sold prices by grade and grading advice.">
@@ -48,7 +50,7 @@
     <div class="card"><h3>Shared setups <span class="tag">Free</span> <span class="tag soon" data-from="18">Coming in Update 18</span></h3><p>Looks, card types, sales sites and AI jobs other collectors shared, ready to add. <a href="setups.html">Browse setups</a>.</p></div>
     <div class="card"><h3>Bring your own APIs <span class="tag soon" data-from="18">More in Update 18</span></h3><p>Turn on CardSight, eBay or SportsCardsPro, or add almost any card API for identifying, filling in details or pricing, without writing code, with monthly call limits you set. Share plugins you make as files.</p></div>
     <div class="card"><h3>Copies and lookalikes <span class="tag">Free</span> <span class="tag soon" data-from="18">Coming in Update 18</span></h3><p>Copies of the same card share their prices and can show as one tile with a count. Cards that look like a typo of each other are flagged so you can fix them in one go, and the app learns from your fixes.</p></div>
-    <div class="card"><h3>Move and sync your library <span class="tag">Free</span> <span class="tag soon" data-from="18">Coming in Update 18</span></h3><p>Move your whole library, photos and all, to another computer as one file, or keep any number of computers in sync through a folder you choose (iCloud Drive, Dropbox, Syncthing...), encrypted with your passphrase. No account, no server.</p></div>
+    <div class="card"><h3>Move and sync your library <span class="tag">Free</span> <span class="tag soon" data-from="18">Coming in Update 18</span></h3><p>Move your whole library, photos and all, to another computer as one file, or keep any number of computers in sync through a folder you choose (iCloud Drive, Dropbox, Syncthing...), encrypted, and a new computer joins only when you allow it. Mac and Windows together. No account, no server.</p></div>
     <div class="card"><h3>Make it yours <span class="tag">Free</span> <span class="tag soon" data-from="18">Coming in Update 18</span></h3><p>Themes and your own colors, text size and layout, your own card types and grading companies, and .cardalog files that hold your whole setup to keep, edit or share. Files can even carry your own code, added only after a clear warning and your agreement.</p></div>
   </div>
 </div></section>
@@ -136,31 +138,6 @@
   </ul>
 </div></footer>
 
-<script>
-  // Put the right download first. Nothing is sent anywhere.
-  (function () {
-    var ua = navigator.userAgent || '', mac = /Macintosh|Mac OS X/.test(ua), win = /Windows/.test(ua);
-    var dl = document.getElementById('dl'), w = document.getElementById('dl-win');
-    if (mac) { dl.appendChild(w); w.classList.add('alt'); }
-    if (win) { document.getElementById('dl-mac').classList.add('alt'); }
-  })();
-  // After a download starts: the steps to open it for that computer (the download itself isn't held up).
-  (function () {
-    var next = document.getElementById('next');
-    function show(kind) {
-      document.getElementById('nextWin').hidden = kind !== 'win';
-      document.getElementById('nextMac').hidden = kind === 'win';
-      next.hidden = false; document.getElementById('nextOk').focus();
-    }
-    function hide() { next.hidden = true; }
-    document.getElementById('dl-win').addEventListener('click', function () { show('win'); });
-    document.getElementById('dl-mac').addEventListener('click', function () { show('mac'); });
-    document.getElementById('dl-intel').addEventListener('click', function () { show('mac'); });
-    document.getElementById('nextOk').addEventListener('click', hide);
-    document.getElementById('nextClose').addEventListener('click', hide);
-    next.addEventListener('click', function (e) { if (e.target === next) hide(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
-  })();
-</script>
+<script src="index.js"></script>
 </body>
 </html>
