@@ -1,0 +1,11 @@
+{
+  "format": "cardalog",
+  "version": 1,
+  "name": "Dark forest look",
+  "about": "Looks only: a dark green theme with rounded type and square corners.",
+  "looks": {
+    "theme": "forest",
+    "font": "rounded",
+    "corners": "square"
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared setups · The Cardalog</title>
+<meta name="description" content="Setups for The Cardalog that people have shared: looks, card types, sales sites and AI jobs, as .cardalog files.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<!-- No analytics, trackers or cookies. This page only reads setups/index.json from this same site. -->
+<style>
+  .setups { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+  .setups .card h3 { margin:0 0 6px; } .setups .parts { color:var(--muted); font-size:13px; margin:8px 0 12px; }
+  ol.how li { margin:6px 0; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="index.html" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><img src="icon-256.png" alt=""><b>The Cardalog</b></a>
+  <nav><a href="index.html#features">Features</a><a href="index.html#install">Installing</a><a href="index.html#privacy">Privacy</a><a href="index.html#faq">Questions</a><a href="setups.html" class="on">Setups</a><a href="feedback.html">Feedback</a></nav>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Shared setups <span class="tag soon" data-from="18">Coming in Update 18</span></h2>
+  <p class="soonnote" data-from="18">Adding a setup in the app (Add a .cardalog file) arrives with Update 18. You can download setups and share yours now.</p>
+  <p class="sub">A setup is a .cardalog file: looks, card types, sales search sites, AI instructions or your own AI jobs. Never keys,
+    never code. Download one, then add it in the app; it shows exactly what it changes before you use it.</p>
+  <div class="setups" id="list"><div class="card">Loading…</div></div>
+
+  <h2 style="margin-top:40px">Use one</h2>
+  <ol class="how">
+    <li>Download it here (it's saved to your Downloads folder).</li>
+    <li>In The Cardalog: Settings → Customization files → <b>Add a .cardalog file</b>, and pick it.</li>
+    <li>Press <b>Use this file</b>: it lists what it changes first. Jobs that use an AI: pick your AI for each on the Plugins tab.</li>
+  </ol>
+  <h2 style="margin-top:40px">Share yours</h2>
+  <ol class="how">
+    <li>In the app: Settings → Customization files → <b>Save my setup as a .cardalog file</b> (leave <b>Include my code</b> unticked: setups with code aren't taken).</li>
+    <li>Open the file in a text editor, delete any part you don't want to share, copy everything.</li>
+    <li>On the <a href="feedback.html">Feedback</a> page, choose <b>Share a setup</b>, give it a name and paste it. It's shown there publicly, and good ones are added here.</li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap"><b>The Cardalog</b>
+  <ul><li>No data collection: no accounts, analytics, tracking or cookies on this site. Setups are checked before they're added here, but use only ones you're comfortable with.</li></ul>
+</div></footer>
+<script>
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var NAMES = { looks: 'looks', css: 'your own styling', cards: 'card types', search_sites: 'sales search sites', instructions: 'AI instructions', ai_jobs: 'AI jobs', plugins: 'plugins' };
+  fetch('setups/index.json').then(function (r) { return r.json(); }).then(function (L) {
+    document.getElementById('list').innerHTML = L.map(function (s) {
+      return '<div class="card"><h3>' + esc(s.name) + '</h3><div>' + esc(s.about) + '</div><div class="parts">Has: ' + s.parts.map(function (p) { return esc(NAMES[p] || p); }).join(', ')
+        + '</div><a class="btn" href="setups/' + encodeURIComponent(s.file) + '" download>Download</a></div>';
+    }).join('') || '<div class="card">No setups yet.</div>';
+  }).catch(function () { document.getElementById('list').innerHTML = '<div class="card">Couldn\'t load the list.</div>'; });
+</script>
+</body>
+</html>

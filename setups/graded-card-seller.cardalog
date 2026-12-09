@@ -1,0 +1,49 @@
+{
+  "format": "cardalog",
+  "version": 1,
+  "name": "Graded card seller",
+  "about": "Sales sites for graded cards first, plus two jobs for your own AI: an eBay title and a listing description. Pick your AI for each job on the Plugins tab.",
+  "search_sites": [
+    {
+      "id": "psa",
+      "name": "PSA",
+      "kind": "search",
+      "for": "graded",
+      "on": true,
+      "url": "https://www.psacard.com/auctionprices/search?q={query}",
+      "label": "PSA Auction Prices Realized"
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "kind": "search",
+      "for": "all",
+      "on": true,
+      "url": "https://www.ebay.com/sch/i.html?_nkw={graded}&LH_Sold=1&LH_Complete=1",
+      "label": "Sold listings (last ~90 days)"
+    },
+    {
+      "id": "sportscardspro",
+      "name": "SportsCardsPro",
+      "kind": "search",
+      "for": "sports",
+      "on": true,
+      "url": "https://www.sportscardspro.com/search-products?q={phrase}&type=prices",
+      "label": "Sold listings by grade"
+    }
+  ],
+  "ai_jobs": [
+    {
+      "name": "eBay title",
+      "kind": "ai",
+      "prompt": "Write one eBay listing title (80 characters at most) for this card: {details}, {grade}. Use the words buyers search for. Answer with the title only.",
+      "web": false
+    },
+    {
+      "name": "Listing description",
+      "kind": "ai",
+      "prompt": "Write a short, honest eBay listing description for this card: {details}, {grade}. Its prices by grade: {prices}. No made-up details: describe only what's given.",
+      "web": false
+    }
+  ]
+}

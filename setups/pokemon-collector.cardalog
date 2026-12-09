@@ -1,0 +1,56 @@
+{
+  "format": "cardalog",
+  "version": 1,
+  "name": "Pokémon collector",
+  "about": "Card types for Pokémon and Magic, and TCG price sites first.",
+  "cards": {
+    "types": [
+      {
+        "name": "Pokemon",
+        "kind": "tcg"
+      },
+      {
+        "name": "Magic",
+        "kind": "tcg"
+      },
+      {
+        "name": "Other",
+        "kind": "other"
+      }
+    ],
+    "graders": [
+      "PSA",
+      "BGS",
+      "CGC"
+    ]
+  },
+  "search_sites": [
+    {
+      "id": "tcgplayer",
+      "name": "TCGplayer",
+      "kind": "search",
+      "for": "tcg",
+      "on": true,
+      "url": "https://www.tcgplayer.com/search/all/product?q={query}",
+      "label": "Market price and latest sales (raw)"
+    },
+    {
+      "id": "pricecharting",
+      "name": "PriceCharting",
+      "kind": "search",
+      "for": "tcg",
+      "on": true,
+      "url": "https://www.pricecharting.com/search-products?q={phrase}&type=prices",
+      "label": "Sold listings by grade"
+    },
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "kind": "search",
+      "for": "all",
+      "on": true,
+      "url": "https://www.ebay.com/sch/i.html?_nkw={graded}&LH_Sold=1&LH_Complete=1",
+      "label": "Sold listings"
+    }
+  ]
+}

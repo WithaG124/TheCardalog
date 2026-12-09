@@ -1,0 +1,28 @@
+[
+  {
+    "file": "dark-forest-look.cardalog",
+    "name": "Dark forest look",
+    "about": "Looks only: a dark green theme with rounded type and square corners.",
+    "parts": [
+      "looks"
+    ]
+  },
+  {
+    "file": "graded-card-seller.cardalog",
+    "name": "Graded card seller",
+    "about": "Sales sites for graded cards first, plus two jobs for your own AI: an eBay title and a listing description. Pick your AI for each job on the Plugins tab.",
+    "parts": [
+      "search_sites",
+      "ai_jobs"
+    ]
+  },
+  {
+    "file": "pokemon-collector.cardalog",
+    "name": "Pokémon collector",
+    "about": "Card types for Pokémon and Magic, and TCG price sites first.",
+    "parts": [
+      "cards",
+      "search_sites"
+    ]
+  }
+]
