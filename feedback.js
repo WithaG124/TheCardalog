@@ -84,7 +84,7 @@
     $('#list').innerHTML = !list.length ? '<div class="empty">' + (all.length ? 'Nothing matches.' : 'No reports yet. Be the first!') + '</div>'
       : list.map(function (i) {
           var k = kindOf(i), st = statusOf(i);
-          return '<div class="item" data-n="' + i.number + '"><h3><span class="badge b-' + k + '">' + (k === 'bug' ? 'Bug' : k === 'setup' ? 'Setup' : 'Feature') + '</span>'
+          return '<div class="item" data-n="' + i.number + '"><h3><input type="checkbox" class="pick" data-pick="' + i.number + '"' + (picks[i.number] ? ' checked' : '') + ' aria-label="Choose for Claude"><span class="badge b-' + k + '">' + (k === 'bug' ? 'Bug' : k === 'setup' ? 'Setup' : 'Feature') + '</span>'
             + '<span class="badge s-' + st[0] + '">' + st[1] + '</span>' + esc(i.title) + '</h3>'
             + '<div class="meta">#' + i.number + ' · ' + when(i.created_at) + (i.comments ? ' · ' + i.comments + ' repl' + (i.comments === 1 ? 'y' : 'ies') : '') + '</div>'
             + '<div class="body">' + esc(bodyText(i.body)) + '</div>'
@@ -92,6 +92,42 @@
             + (ownerKey ? ownerTools(i, st) : '') + '</div>';
         }).join('');
   }
+  // ---------------------------------------------------------------- Copy for Claude: only the reports you tick
+  var picks = {};
+  try { picks = JSON.parse(sessionStorage.getItem('fbPicks') || '{}') || {}; } catch (e) {}
+  function savePicks() {
+    try { sessionStorage.setItem('fbPicks', JSON.stringify(picks)); } catch (e) {}
+    var n = Object.keys(picks).length;
+    $('#copyClaude').disabled = !n; $('#copyClaude').textContent = 'Copy for Claude (' + n + ')';
+  }
+  function claudeText() {
+    var chosen = all.filter(function (i) { return picks[i.number]; });
+    var out = ['Here are ' + chosen.length + ' report' + (chosen.length === 1 ? '' : 's') + ' from The Cardalog\'s Feedback page that I chose to work on.',
+      'For each one: give me a brief rundown of what needs fixing or building and how you\'d do it. When there are several good ways, give me the options (what each does and its trade-offs). Don\'t build, change or publish anything until I tell you which way to go; I have the final say on every one. Follow the app\'s standing rules (CLAUDE.md).', ''];
+    chosen.forEach(function (i) {
+      var replies = (replyCache[i.number] || []).map(function (c) { return '  My reply: ' + String(c.body || '').trim(); });
+      out.push('#' + i.number + ' (' + (kindOf(i) === 'bug' ? 'Bug' : kindOf(i) === 'setup' ? 'Shared setup' : 'Feature request') + ', ' + statusOf(i)[1] + '): ' + i.title.replace(/^(Bug|Feature|Setup): /, ''));
+      out.push(bodyText(i.body).split('\n').map(function (l) { return '  ' + l; }).join('\n'));
+      out = out.concat(replies);
+      out.push('');
+    });
+    return out.join('\n');
+  }
+  $('#list').addEventListener('change', function (e) {
+    var b = e.target.closest('[data-pick]'); if (!b) return;
+    if (b.checked) picks[b.dataset.pick] = 1; else delete picks[b.dataset.pick];
+    savePicks();
+  });
+  $('#clearPicks').onclick = function () { picks = {}; savePicks(); render(); };
+  $('#copyClaude').onclick = function () {
+    var text = claudeText(), msg = $('#copyMsg');
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+      .then(function () { msg.textContent = 'Copied. Paste it into Claude.'; })
+      .catch(function () {   // no clipboard: show it to copy by hand
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.width = '100%'; ta.rows = 10; msg.textContent = ''; msg.appendChild(ta); ta.select();
+      });
+  };
+  savePicks();
   function forClaude(i) { return i.labels.some(function (l) { return l.name === 'for claude'; }); }
   function ownerTools(i, st) {
     var cur = (i.labels.map(function (l) { return l.name; }).filter(function (n) { return ['planned', 'in progress', 'fixed', 'done', "won't do"].indexOf(n) >= 0; })[0]) || 'open';
