@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback: report a bug or ask for a feature · The Cardalog</title>
+<meta name="description" content="Report a bug or ask for a feature in The Cardalog. No account and no personal information needed.">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<!-- No analytics, trackers or cookies. This page talks to two places only: GitHub's public API (to show the list of
+     reports and replies) and the feedback service in feedback-config.js (only when you press Send). -->
+<style>
+  .fb { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:24px; align-items:start; }
+  @media (max-width:860px) { .fb { grid-template-columns:1fr; } }
+  form.card label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  form.card label:first-child { margin-top:0; }
+  input[type=text], textarea, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line);
+    background:#0f0f13; color:var(--ink); font:inherit; }
+  textarea { min-height:150px; resize:vertical; }
+  .kind { display:flex; gap:8px; }
+  .kind label { flex:1; margin:0 !important; padding:10px 12px; border:1px solid var(--line); border-radius:10px; cursor:pointer;
+    font-weight:600; text-align:center; background:#0f0f13; }
+  .kind input { display:none; }
+  .kind input:checked + span { color:#fff; }
+  .kind label:has(input:checked) { border-color:var(--accent); background:#221d36; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  .msg { margin-top:12px; font-size:14px; } .msg.err { color:#f87171; } .msg.ok { color:#4ade80; }
+  .count { float:right; font-weight:400; color:var(--muted); font-size:12.5px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; align-items:center; }
+  .filters button { background:transparent; color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:6px 12px; cursor:pointer; font:inherit; font-size:14px; }
+  .filters button.on { color:#fff; border-color:var(--accent); background:#221d36; }
+  .filters input { flex:1; min-width:160px; padding:7px 12px; border-radius:20px; }
+  .item { border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:0 0 10px; background:var(--panel); }
+  .item h3 { margin:0 0 4px; font-size:16px; }
+  .item .meta { font-size:12.5px; color:var(--muted); }
+  .item .body { white-space:pre-wrap; color:#cfcfda; font-size:14.5px; margin:8px 0 0; max-height:7.5em; overflow:hidden; }
+  .item.open .body { max-height:none; }
+  .item .more { font-size:13px; }
+  .badge { display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:20px; margin-right:6px; vertical-align:1px; }
+  .b-bug { background:rgba(239,68,68,.15); color:#fca5a5; } .b-feature { background:rgba(139,92,246,.18); color:#c4b5fd; }
+  .s-open { background:#23222c; color:#c9c9d6; } .s-planned { background:rgba(59,130,246,.16); color:#93c5fd; }
+  .s-done { background:rgba(34,197,94,.14); color:#4ade80; } .s-closed { background:#23222c; color:#8b8b99; }
+  .reply { margin-top:10px; border-left:3px solid var(--accent); padding:6px 12px; background:#1c1a29; border-radius:0 10px 10px 0; }
+  .reply b { color:#c4b5fd; font-size:13px; } .reply div { white-space:pre-wrap; font-size:14.5px; margin-top:2px; }
+  .empty { color:var(--muted); padding:18px; text-align:center; border:1px dashed var(--line); border-radius:12px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="index.html" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><img src="icon-256.png" alt=""><b>The Cardalog</b></a>
+  <nav><a href="index.html#features">Features</a><a href="index.html#install">Installing</a><a href="index.html#privacy">Privacy</a><a href="index.html#faq">Questions</a><a href="feedback.html" class="on">Feedback</a></nav>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Report a bug or ask for a feature</h2>
+  <p class="sub">No account, no sign-up, no email address. Just tell us what happened or what you'd like.
+    Everything sent here is shown publicly on this page, with any reply, so please don't include your name, email
+    or other personal details.</p>
+  <div class="fb">
+    <form class="card" id="form" autocomplete="off">
+      <label>What is it?</label>
+      <div class="kind">
+        <label><input type="radio" name="kind" value="bug" checked><span>🐞 Bug</span></label>
+        <label><input type="radio" name="kind" value="feature"><span>✨ Feature request</span></label>
+      </div>
+      <label for="title">Short summary <span class="count" id="tcount">0 / 120</span></label>
+      <input type="text" id="title" maxlength="120" required placeholder="e.g. Bulk upload stops after 20 cards">
+      <label for="body">Details <span class="count" id="bcount">0 / 4000</span></label>
+      <textarea id="body" maxlength="4000" required placeholder="Bug: what you did, what you expected, and what happened instead.&#10;Feature: what you'd like and how it would help."></textarea>
+      <div class="row2">
+        <div><label for="computer">Computer (optional)</label>
+          <select id="computer"><option value="">Rather not say</option><option>Mac (Apple silicon)</option><option>Mac (Intel)</option><option>Windows</option><option>Other</option></select></div>
+        <div><label for="build">App build (optional)</label>
+          <input type="text" id="build" maxlength="10" inputmode="numeric" placeholder="e.g. 17"></div>
+      </div>
+      <p class="fine" style="margin:8px 0 0">The build is at the bottom of every tab in the app.</p>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1"></label></div>
+      <div style="margin-top:16px"><button class="btn" id="send" type="submit">Send</button></div>
+      <div class="msg" id="msg" role="status"></div>
+    </form>
+
+    <div>
+      <div class="filters" id="filters">
+        <button data-f="all" class="on">All</button><button data-f="bug">Bugs</button><button data-f="feature">Feature requests</button>
+        <input type="text" id="q" placeholder="Search…" aria-label="Search reports">
+      </div>
+      <div id="list"><div class="empty">Loading reports…</div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>The Cardalog</b>
+  <ul>
+    <li>What this page sends: when you press Send, only what you typed (and the optional computer and build) goes to
+      the feedback service, which posts it as a public report. It doesn't keep your internet address or set cookies.
+      Showing the list asks GitHub's public API, like opening any GitHub page.</li>
+    <li>Replies come from the person who makes The Cardalog. Not affiliated with or endorsed by GitHub or Cloudflare.</li>
+  </ul>
+</div></footer>
+
+<script src="feedback-config.js"></script>
+<script>
+(function () {
+  var CFG = window.FEEDBACK || {}, $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
+  var all = [], filter = 'all';
+
+  // ---------------------------------------------------------------- sending
+  var t = $('#title'), b = $('#body');
+  t.oninput = function () { $('#tcount').textContent = t.value.length + ' / 120'; };
+  b.oninput = function () { $('#bcount').textContent = b.value.length + ' / 4000'; };
+  if (!CFG.worker) {
+    $('#send').disabled = true;
+    $('#msg').innerHTML = 'Sending opens very soon. Until then you can read the reports and replies on the right.';
+  }
+  $('#form').onsubmit = function (e) {
+    e.preventDefault();
+    var msg = $('#msg'), btn = $('#send');
+    var data = { kind: document.querySelector('input[name=kind]:checked').value, title: t.value.trim(), body: b.value.trim(),
+                 computer: $('#computer').value, build: $('#build').value.trim(), website: $('#website').value };
+    if (data.title.length < 4 || data.body.length < 10) { msg.className = 'msg err'; msg.textContent = 'Add a short summary and a few words of detail.'; return; }
+    btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
+    fetch(CFG.worker, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.d.error || 'It didn\'t go through. Try again in a minute.');
+        msg.className = 'msg ok';
+        msg.innerHTML = 'Thank you! It\'s posted as report #' + esc(res.d.number) + '. Check back here for a reply.';
+        t.value = ''; b.value = ''; t.oninput(); b.oninput();
+        setTimeout(load, 2500);
+      })
+      .catch(function (err) { msg.className = 'msg err'; msg.textContent = err.message; })
+      .finally(function () { btn.disabled = !CFG.worker; });
+  };
+
+  // ---------------------------------------------------------------- the list, with replies
+  function kindOf(i) { return i.labels.some(function (l) { return l.name === 'feature request'; }) ? 'feature' : 'bug'; }
+  function statusOf(i) {
+    var n = i.labels.map(function (l) { return l.name; });
+    if (n.indexOf('fixed') >= 0 || n.indexOf('done') >= 0) return ['done', i.labels.some(function (l) { return l.name === 'fixed'; }) ? 'Fixed' : 'Done'];
+    if (i.state === 'closed') return n.indexOf("won't do") >= 0 ? ['closed', "Won't do"] : ['closed', 'Closed'];
+    if (n.indexOf('planned') >= 0 || n.indexOf('in progress') >= 0) return ['planned', n.indexOf('in progress') >= 0 ? 'In progress' : 'Planned'];
+    return ['open', 'Open'];
+  }
+  function when(s) { return new Date(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function bodyText(s) { return String(s || '').replace(/\n*---\n_Sent from the feedback form[\s\S]*$/, '').trim(); }
+  function render() {
+    var q = $('#q').value.trim().toLowerCase();
+    var list = all.filter(function (i) { return (filter === 'all' || kindOf(i) === filter) && (!q || (i.title + ' ' + i.body).toLowerCase().indexOf(q) >= 0); });
+    $('#list').innerHTML = !list.length ? '<div class="empty">' + (all.length ? 'Nothing matches.' : 'No reports yet. Be the first!') + '</div>'
+      : list.map(function (i) {
+          var k = kindOf(i), st = statusOf(i);
+          return '<div class="item" data-n="' + i.number + '"><h3><span class="badge b-' + k + '">' + (k === 'bug' ? 'Bug' : 'Feature') + '</span>'
+            + '<span class="badge s-' + st[0] + '">' + st[1] + '</span>' + esc(i.title) + '</h3>'
+            + '<div class="meta">#' + i.number + ' · ' + when(i.created_at) + (i.comments ? ' · ' + i.comments + ' repl' + (i.comments === 1 ? 'y' : 'ies') : '') + '</div>'
+            + '<div class="body">' + esc(bodyText(i.body)) + '</div>'
+            + '<a href="#" class="more">' + (i.comments ? 'Show more and replies' : 'Show more') + '</a><div class="replies"></div></div>';
+        }).join('');
+  }
+  function load() {
+    if (!CFG.repo) { $('#list').innerHTML = '<div class="empty">Reports aren\'t set up yet.</div>'; return; }
+    fetch('https://api.github.com/repos/' + CFG.repo + '/issues?labels=feedback&state=all&per_page=100&sort=created&direction=desc',
+          { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) { all = d.filter(function (i) { return !i.pull_request && !i.labels.some(function (l) { return l.name === 'spam'; }); }); render(); })
+      .catch(function () { $('#list').innerHTML = '<div class="empty">Couldn\'t load the reports right now. Try again in a minute.</div>'; });
+  }
+  $('#list').addEventListener('click', function (e) {
+    var a = e.target.closest('.more'); if (!a) return;
+    e.preventDefault();
+    var it = a.closest('.item'), n = it.dataset.n, issue = all.find(function (i) { return String(i.number) === n; });
+    it.classList.toggle('open');
+    a.textContent = it.classList.contains('open') ? 'Show less' : (issue.comments ? 'Show more and replies' : 'Show more');
+    if (!it.classList.contains('open') || !issue.comments || it.dataset.loaded) return;
+    it.dataset.loaded = '1';
+    fetch(issue.comments_url + '?per_page=100', { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (cs) {   // only replies from the maker of The Cardalog are shown
+        var mine = cs.filter(function (c) { return ['OWNER', 'MEMBER', 'COLLABORATOR'].indexOf(c.author_association) >= 0; });
+        it.querySelector('.replies').innerHTML = mine.map(function (c) {
+          return '<div class="reply"><b>Reply from The Cardalog · ' + when(c.created_at) + '</b><div>' + esc(c.body) + '</div></div>'; }).join('')
+          || '<div class="meta" style="margin-top:8px">No reply yet.</div>';
+      })
+      .catch(function () { it.querySelector('.replies').innerHTML = '<div class="meta">Couldn\'t load the replies.</div>'; });
+  });
+  $('#filters').addEventListener('click', function (e) {
+    var bt = e.target.closest('button'); if (!bt) return;
+    filter = bt.dataset.f;
+    document.querySelectorAll('#filters button').forEach(function (x) { x.classList.toggle('on', x === bt); });
+    render();
+  });
+  $('#q').oninput = render;
+  load();
+})();
+</script>
+</body>
+</html>
