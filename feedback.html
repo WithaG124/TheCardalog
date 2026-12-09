@@ -343,6 +343,7 @@
   $('#q').oninput = render;
   if (!CFG.worker) $('#ownerIn').hidden = true;
   if (ownerKey) setOwner(true);
+  else if (/^#owner$/i.test(location.hash) && CFG.worker) $('#ownerIn').click();   // thecardalog.com/feedback.html#owner
   load();
 })();
 </script>
