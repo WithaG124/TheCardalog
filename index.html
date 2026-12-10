@@ -27,6 +27,10 @@
       <a class="btn" id="dl-mac" href="https://github.com/WithaG124/TheCardalog/releases/latest/download/The-Cardalog-Mac-arm64.dmg">Download for Mac <small>Apple silicon (M1 and newer)</small></a>
       <a class="btn alt" id="dl-intel" href="https://github.com/WithaG124/TheCardalog/releases/latest/download/The-Cardalog-Mac-x86_64.dmg">Mac with Intel</a>
     </div>
+    <div class="dl phones" id="dlPhones"><span class="dlhead">Phones and tablets <span class="tag later">Coming soon</span></span>
+      <a class="btn alt" id="dl-android" href="#install-android">Android <small>phones and tablets</small></a>
+      <a class="btn alt" id="dl-iphone" href="#install-iphone">iPhone and iPad</a>
+    </div>
     <p class="fine">Free. A normal installer, no zip files and no command windows. It updates itself when a new version is out.<br>
       Not sure which Mac you have? Apple menu &rsaquo; <b>About This Mac</b>: "Chip: Apple M…" is Apple silicon; "Processor: Intel…" is Intel.
       &nbsp;·&nbsp; First time opening it? See <a href="#install">Installing</a>.</p>
@@ -79,6 +83,35 @@
       <p class="note">You only do this once. After that, and after updates, it opens normally.</p>
     </div>
   </div>
+  <h3 class="phonehead" id="install-phones">Phones and tablets <span class="tag later">Coming soon</span></h3>
+  <p class="sub">The same app, with the same features and the same version as on computers. Your library stays on your phone; to have it on your computer too, join it to your computer's sync folder (Settings &rsaquo; Sync), the same way a second computer joins.</p>
+  <div class="steps">
+    <div class="card" id="install-android"><h3>Android phones and tablets</h3>
+      <p class="note">Samsung, Google Pixel, Xiaomi, OnePlus, Motorola, Oppo, Vivo, Sony, Nokia and older Huawei phones (Android 7 or newer), and Amazon Fire tablets.</p>
+      <ol>
+        <li>On the phone, open this page and tap: <a class="btn small" id="dl-apk" href="https://github.com/WithaG124/TheCardalog/releases/latest/download/The-Cardalog-Android.apk">The-Cardalog-Android.apk</a></li>
+        <li>If the browser says the file <b>might be harmful</b>, tap <b>Download anyway</b>.</li>
+        <li>Open the download (the notification, or <b>Files</b> &rsaquo; <b>Downloads</b>).</li>
+        <li>Android asks to allow installs from your browser or Files: tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+        <li>Tap <b>Install</b>. If <b>Play Protect</b> asks, tap <b>More details</b> &rsaquo; <b>Install anyway</b>.</li>
+        <li>Tap <b>Open</b>. Next time, open The Cardalog from your apps.</li>
+      </ol>
+      <p class="note"><b>Amazon Fire tablets:</b> Settings &rsaquo; Security &amp; Privacy &rsaquo; <b>Apps from Unknown Sources</b> &rsaquo; turn on <b>Silk Browser</b>, then the steps above.</p>
+      <p class="note"><b>Updates:</b> when a new version is out, the app shows it; tap <b>Update now</b> and Android asks you to confirm. Android only installs an update signed by The Cardalog, so nobody can slip in a changed copy.</p>
+    </div>
+    <div class="card" id="install-iphone"><h3>iPhone and iPad</h3>
+      <p>Apple only lets most iPhones install apps from the App Store, so how you install The Cardalog depends on where you live:</p>
+      <ol>
+        <li><b>European Union, Japan and Brazil:</b> through an alternative app marketplace (such as AltStore PAL) on your iPhone. We'll put the link here when The Cardalog is listed.</li>
+        <li><b>Everywhere else:</b> through Apple's <b>TestFlight</b> app: install TestFlight from the App Store, then open our TestFlight invitation link on your iPhone (we'll put it here) and tap <b>Install</b>.</li>
+      </ol>
+      <p class="note"><b>Updates:</b> TestFlight and app marketplaces update the app for you, at the same time as computers get the update.</p>
+    </div>
+    <div class="card" id="install-other"><h3>Other phones</h3>
+      <p><b>Huawei phones with HarmonyOS NEXT (HarmonyOS 5 and newer)</b> can't run Android apps, so The Cardalog doesn't run on them yet. Huawei phones with EMUI or HarmonyOS 2 to 4 are Android phones: use the Android steps.</p>
+      <p>Any phone can still send photos to The Cardalog on your computer: save them to the folder you set it to watch, or add them on the computer.</p>
+    </div>
+  </div>
   <div class="why"><b>Why the warning?</b> Windows and macOS show it for any app whose maker hasn't paid Apple and Microsoft for a code-signing certificate yet. It doesn't mean anything was found wrong with the app. Updates the app installs itself don't show it again.</div>
 </div></section>
 
@@ -98,7 +131,7 @@
   <details><summary>Is it free?</summary><p>Yes. The app is free, and manual entry, pasted sales, free TCG prices, grading advice and your library cost nothing. AI identification and AI price lookups use your own key for the AI you connect, and that provider bills you directly, usually a few cents a card. The app shows the cost before you use them, and each key's card in the app shows what it has cost.</p></details>
   <details><summary>How do updates work?</summary><p>When a new version is out, a blue bar at the top of the app says so. Click <b>Update now</b>: the app checks the update is genuine (it's cryptographically signed), keeps a backup of your current version, installs the new one and reopens. Nothing installs without your click, and checking for updates sends nothing about you.</p></details>
   <details><summary>I used an earlier version from a zip file. Do I lose my cards?</summary><p>No. Install the app and open it: it uses the same library on your computer, so your cards, photos and keys are already there. If the old version is still running, the app closes it politely first. You can then delete the old folder.</p></details>
-  <details><summary>Does it work on my phone?</summary><p>Not yet. It's a desktop app for Mac and Windows. You can take card photos on your phone and add them on your computer; photos from iPhone and Android phones (Samsung, Pixel, Xiaomi, OnePlus, Motorola, Huawei and others) work as they are: JPEG, HEIC/HEIF, AVIF, WebP and PNG.</p></details>
+  <details><summary>Does it work on my phone?</summary><p>Phone and tablet versions are coming: Android (download and install it yourself, see <a href="#install-android">Android</a>) and iPhone and iPad (see <a href="#install-iphone">iPhone and iPad</a>). They're the same app as on computers, with the same features, and your phone can join your computer's library through the sync folder. Until then, take card photos on your phone and add them on your computer; photos from iPhone and Android phones (Samsung, Pixel, Xiaomi, OnePlus, Motorola, Huawei and others) work as they are: JPEG, HEIC/HEIF, AVIF, WebP and PNG.</p></details>
   <details><summary>How do I uninstall it?</summary><p>Windows: Settings &rsaquo; Apps &rsaquo; The Cardalog &rsaquo; Uninstall. Mac: drag The Cardalog from Applications to the Bin. Your library stays in your user folder (Mac: ~/Library/Application Support/Card Comps; Windows: %APPDATA%\Card Comps) until you delete it yourself.</p></details>
 </div></section>
 
@@ -121,6 +154,13 @@
       <li>Click <b>Open Anyway</b> again and enter your Mac password. Done: from now on it opens normally.</li>
     </ol>
     <p class="note">macOS 14 Sonoma or older: Control-click The Cardalog in Applications &rsaquo; <b>Open</b> &rsaquo; <b>Open</b> instead. The download has a <b>Read me first</b> guide with these steps too.</p>
+  </div>
+  <div id="nextAndroid" hidden>
+    <ol>
+      <li>If the browser says the file <b>might be harmful</b>, tap <b>Download anyway</b>.</li>
+      <li>Open the download. Android asks to allow installs from this app: tap <b>Settings</b>, turn on <b>Allow from this source</b>, go back.</li>
+      <li>Tap <b>Install</b> (if Play Protect asks: <b>More details</b> &rsaquo; <b>Install anyway</b>), then <b>Open</b>.</li>
+    </ol>
   </div>
   <p class="note">You only do this once. The warning appears because the app isn't signed with a paid Apple or Microsoft developer certificate yet, not because anything is wrong with it.</p>
   <button class="btn" id="nextOk">Got it</button>
