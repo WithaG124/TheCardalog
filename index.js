@@ -29,3 +29,4 @@
     next.addEventListener('click', function (e) { if (e.target === next) hide(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
   })();
+
